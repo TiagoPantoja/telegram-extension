@@ -1,0 +1,25 @@
+{
+  "name": "Stealth Sender",
+  "version": "1.0",
+  "manifest_version": 3,
+  "description": "Send self-destructing photos on Telegram Web",
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://web.telegram.org/a*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["injected.js"],
+      "matches": ["*://web.telegram.org/a*"]
+    }
+  ],
+  "permissions": [],
+  "host_permissions": ["*://web.telegram.org/a*"]
+}
